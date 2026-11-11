@@ -1,17 +1,21 @@
 <?php get_header();
 
 while (have_posts()) {
-    the_post(); ?>
+    the_post();
+    $is_tour_confirmation = 'book-a-tour' === get_post_field('post_name', wp_get_post_parent_id());
+    ?>
 
- <main class="contact-page">
+ <main class="contact-page thank-you-page">
       <section class="contact-hero" aria-labelledby="contact-title">
         <div class="container contact-hero-grid">
           <div class="contact-hero-copy">
-            <h1 id="contact-title">Thank You!</h1>
-            <p>
-              Have questions about our programs, enrollment, or childcare services? Our team is happy to help. Get in
-              touch with Bright Future U Early Learning Academy, and we'll respond as soon as possible.
-            </p>
+            <?php if ($is_tour_confirmation) : ?>
+              <h1 id="contact-title">Thanks for requesting a tour!</h1>
+              <p>Our team will be in touch to confirm your visit to Bright Future U.</p>
+            <?php else : ?>
+              <h1 id="contact-title">Thanks for reaching out!</h1>
+              <p>We’ve received your inquiry. Our team will review your message and get back to you.</p>
+            <?php endif; ?>
             <a class="button" href="<?php echo esc_url(home_url('/')); ?>">
               Back to Homepage
               <i class="ri-arrow-right-line" aria-hidden="true"></i>
@@ -23,16 +27,11 @@ while (have_posts()) {
         </div>
       </section>
 
-      <section class="contact-main" aria-labelledby="contact-form-title">
+      <section class="contact-main" aria-labelledby="contact-details-title">
         <div class="container contact-card">
           <div class="contact-form-area">
             <header class="contact-form-header">
-              <h2 id="contact-form-title">Get in Touch</h2>
-              <p>
-                Whether you're looking for more information about our programs, have questions about enrollment, or
-                simply want to learn more about Bright Future U, send us a message and our team will be happy to assist
-                you.
-              </p>
+              <h2 id="contact-details-title">Contact Details</h2>
             </header>
             <div class="contact-info-list-thank-you">
               <div class="contact-info-item">
@@ -86,27 +85,6 @@ while (have_posts()) {
         </div>
       </section> -->
 
-      <section class="contact-tour-cta" aria-labelledby="tour-cta-title">
-        <div class="container contact-tour-card">
-          <div class="contact-tour-top">
-            <div>
-              <h2 id="tour-cta-title">Ready to Visit Bright Future U?</h2>
-              <p>Schedule a Tour Today</p>
-            </div>
-            <div class="contact-tour-actions">
-              <a class="button" href="book-a-tour.html">Book a Tour <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-              <a class="button button-outline" href="tel:8254384482">
-                Call Us <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <ul class="contact-tour-checks">
-            <li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i>No obligation</li>
-            <li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i>Meet our Teachers</li>
-            <li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i>Ask Questions</li>
-            <li><i class="ri-checkbox-circle-fill" aria-hidden="true"></i>See our classrooms</li>
-          </ul>
-        </div>
-      </section>
     </main>
 
 <?php }

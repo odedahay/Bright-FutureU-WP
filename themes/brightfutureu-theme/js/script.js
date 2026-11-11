@@ -4,9 +4,9 @@ const mainNav = document.querySelector(".main-nav");
 const mobileNavQuery = window.matchMedia("(max-width: 1100px)");
 
 document.addEventListener("wpcf7mailsent", (event) => {
-  const formContainer = event.target.closest(".book-tour-contact-form[data-success-redirect]");
-  if (formContainer) {
-    window.location.assign(formContainer.dataset.successRedirect);
+  const redirectUrl = event.target.closest("[data-success-redirect]")?.dataset.successRedirect;
+  if (redirectUrl) {
+    window.location.assign(redirectUrl);
   }
 });
 

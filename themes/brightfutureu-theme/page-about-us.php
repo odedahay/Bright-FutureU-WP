@@ -121,9 +121,9 @@
                         resources, engaging outdoor play areas, and caring guidance, children feel safe, supported, and excited to
                         learn every day.</p>
                     <div class="hero-actions">
-                        <a class="button" href="index.html#tour">Book a Tour <i class="ri-arrow-right-line"
+                        <a class="button" href="<?php echo esc_url(home_url('/book-a-tour/')); ?>">Book a Tour <i class="ri-arrow-right-line"
                                 aria-hidden="true"></i></a>
-                        <a class="button button-outline" href="index.html#programs">View Our Programs <i class="ri-arrow-right-line"
+                        <a class="button button-outline" href="<?php echo esc_url(home_url('/programs/infant/')); ?>">View Our Programs <i class="ri-arrow-right-line"
                                 aria-hidden="true"></i></a>
                     </div>
                 </div>

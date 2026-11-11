@@ -33,7 +33,8 @@
             <a href="<?php echo site_url('/programs/kindergarten'); ?>">Kindergarten</a>
           </div>
         </div>
-        <div class="nav-dropdown">
+        <a href="<?php echo esc_url(home_url('/contact-us/')); ?>"<?php if (is_page('contact-us')) : ?> aria-current="page"<?php endif; ?>>Contact Us</a>
+        <!-- <div class="nav-dropdown">
           <a class="nav-dropdown-trigger" href="" aria-haspopup="true" aria-expanded="false">Explore <i
               class="ri-arrow-drop-down-line" aria-hidden="true"></i></a>
           <div class="nav-dropdown-menu" aria-label="Explore submenu">
@@ -41,7 +42,7 @@
             <a href="events.html">Events</a>
             <a href="#programs">Virtual Tour</a>
           </div>
-        </div>
+        </div> -->
 
         <a class="button button-small" href="<?php echo site_url('/book-a-tour'); ?>">Book a Tour</a>
       </div>

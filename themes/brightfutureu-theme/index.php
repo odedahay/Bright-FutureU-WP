@@ -8,7 +8,7 @@
                 kindergarten children in Calgary.</p>
             <div class="hero-actions">
                 <a class="button" href="#tour">Book a Tour</a>
-                <a class="button button-outline" href="#programs">View Programs</a>
+                <!-- <a class="button button-outline" href="#programs">View Programs</a> -->
             </div>
             <div class="award">
                 <img src="<?php echo esc_url(get_theme_file_uri('/assets/award.png')); ?>" alt="Consumer Choice Award 2026" />
@@ -85,28 +85,28 @@
                 <article class="program-card">
                     <img src="<?php echo get_theme_file_uri('/assets/program-infant.svg') ?>" alt="" />
                     <h3>Infant</h3>
-                    <p>0-19 months old</p>
-                    <a class="program-cta" href="program-infant.html">Learn more <i class="ri-arrow-right-line"
+                    <p>12 to 18 months old</p>
+                    <a class="program-cta" href="<?php echo esc_url(home_url('/programs/infant/')); ?>">Learn more <i class="ri-arrow-right-line"
                             aria-hidden="true"></i></a>
                 </article>
                 <article class="program-card">
                     <img src="<?php echo get_theme_file_uri('/assets/program-toddler.svg') ?>" alt="" />
                     <h3>Toddler</h3>
-                    <p>19 months - 3 years old</p>
-                    <a class="program-cta" href="program-toddler.html">Learn more <i class="ri-arrow-right-line"
+                    <p>19 months - 2 years old</p>
+                    <a class="program-cta" href="<?php echo esc_url(home_url('/programs/toddler/')); ?>">Learn more <i class="ri-arrow-right-line"
                             aria-hidden="true"></i></a>
                 </article>
                 <article class="program-card">
                     <img src="<?php echo get_theme_file_uri('/assets/program-preschool.svg') ?>" alt="" />
                     <h3>Preschool</h3>
-                    <p>3-5 years old</p>
-                    <a class="program-cta" href="#">Learn more <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <p>3 to 4 years old</p>
+                    <a class="program-cta" href="<?php echo esc_url(home_url('/programs/preschool/')); ?>">Learn more <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </article>
                 <article class="program-card">
                     <img src="<?php echo get_theme_file_uri('/assets/program-kindergarten.svg') ?>" alt="" />
                     <h3>Kindergarten</h3>
-                    <p>Ages 5 and up</p>
-                    <a class="program-cta" href="#">Learn more <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <p>Ages 5 and 6</p>
+                    <a class="program-cta" href="<?php echo esc_url(home_url('/programs/kindergarten/')); ?>">Learn more <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </article>
             </div>
         </div>
@@ -119,7 +119,7 @@
                 <p>Schedule a tour today.</p>
             </div>
             <div class="cta-actions">
-                <a class="button" href="#contact">Book a Tour</a>
+                <a class="button" href="<?php echo esc_url(home_url('/book-a-tour/')); ?>">Book a Tour</a>
                 <a class="button button-light" href="tel:8254384482">Call Us</a>
             </div>
             <ul>
@@ -145,7 +145,7 @@
         </div>
     </section>
 
-    <section class="events section-band" id="events">
+    <!-- <section class="events section-band" id="events">
         <div class="container">
             <div class="row-heading">
                 <h2>Events &amp; Announcement</h2><a href="events.html">View All Articles <i class="ri-arrow-right-line"></i></a>
@@ -174,9 +174,9 @@
                 </article>
             </div>
         </div>
-    </section>
+    </section> -->
 
-    <section class="blog" id="blog">
+    <!-- <section class="blog" id="blog">
         <div class="container">
             <div class="row-heading">
                 <h2>Blog</h2><a href="#">View All Articles <i class="ri-arrow-right-line"></i></a>
@@ -206,7 +206,7 @@
                 </article>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <section class="faq-map">
         <div class="container faq-map-grid">

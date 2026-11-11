@@ -179,14 +179,18 @@ p {
   object-fit: contain;
 }
 .nav-links {
+  --nav-gap: 20px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: var(--nav-gap);
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
   color: #2c3e50;
+}
+.nav-links > .button {
+  margin-inline-start: var(--nav-gap);
 }
 .nav-links a:not(.button):hover {
   color: var(--primary);
@@ -1755,7 +1759,8 @@ section.book-tour-page{
 .book-tour-form-header {
   margin-bottom: 28px;
 }
-.book-tour-form-header h2 {
+.book-tour-form-header h2,
+.contact-us-page .contact-form-header h2 {
   color: var(--ink);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -2253,6 +2258,34 @@ section.book-tour-page{
   display: inline-block;
   text-decoration: underline;
 }
+
+.contact-us-page .contact-main,
+.thank-you-page .contact-main:last-child {
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+.contact-us-page .contact-info-item a {
+  overflow-wrap: anywhere;
+}
+.contact-us-page .wpcf7-form > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.contact-us-page .wpcf7-form > p:has([name="your-name"], [name="your-email"]) {
+  grid-column: auto;
+}
+.contact-us-page .wpcf7-text:focus-visible,
+.contact-us-page .wpcf7-textarea:focus-visible,
+.contact-us-page .wpcf7-submit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.contact-us-page .wpcf7-submit:hover {
+  filter: brightness(0.88);
+}
+.contact-us-page .wpcf7 form .wpcf7-response-output {
+  margin-inline: 0;
+}
+
 .contact-location-card {
   display: grid;
   grid-template-columns: minmax(260px, 375px) minmax(0, 1fr);
@@ -2435,6 +2468,7 @@ section.book-tour-page{
 }
 .vision-card {
   display: grid;
+  align-content: start;
   gap: 48px;
 }
 .vision-image {
@@ -2879,19 +2913,21 @@ section.program-hero {
   align-items: center;
 }
 
-// Contact Form 
+/* Contact Form 7 */
 
 .bfu-contact-form {
   max-width: 760px;
 }
 
-.bfu-form-grid {
+.bfu-form-grid,
+.contact-us-page .wpcf7-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 32px;
 }
 
-.bfu-contact-form label {
+.bfu-contact-form label,
+.contact-us-page .wpcf7-form label {
   display: block;
   font-size: 15px;
   font-weight: 500;
@@ -2900,7 +2936,8 @@ section.program-hero {
 
 .bfu-contact-form input,
 .bfu-contact-form select,
-.bfu-contact-form textarea {
+.bfu-contact-form textarea,
+.contact-us-page :is(.wpcf7-text, .wpcf7-textarea, .wpcf7-submit) {
   width: 100%;
   margin-top: 7px;
   padding: 13px 16px;
@@ -2910,7 +2947,8 @@ section.program-hero {
   box-sizing: border-box;
 }
 
-.bfu-contact-form textarea {
+.bfu-contact-form textarea,
+.contact-us-page .wpcf7-textarea {
   min-height: 84px;
   resize: vertical;
 }
@@ -2930,7 +2968,8 @@ section.program-hero {
   color: #d63638;
 }
 
-.bfu-contact-form input[type="submit"] {
+.bfu-contact-form input[type="submit"],
+.contact-us-page .wpcf7-submit {
   margin-top: 24px;
   width: auto;
   background: #1f4fff;
@@ -2940,7 +2979,8 @@ section.program-hero {
 }
 
 @media (max-width: 700px) {
-  .bfu-form-grid {
+  .bfu-form-grid,
+  .contact-us-page .wpcf7-form {
     grid-template-columns: 1fr;
   }
 
@@ -3082,8 +3122,9 @@ section.program-hero {
   .nav-dropdown-menu a:focus {
     background: transparent;
   }
-  .nav-links .button {
-    margin-top: 8px;
+  .nav-links > .button {
+    margin-top: 16px;
+    margin-inline-start: 0;
     align-self: flex-start;
     padding-inline: 20px;
   }

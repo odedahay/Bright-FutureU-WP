@@ -61,13 +61,9 @@ while (have_posts()) {
                                 visit.</p>
                         </header>
 
-                        <?php
-                        $thank_you_page = get_page_by_path('book-a-tour/thank-you');
-                        $thank_you_url = $thank_you_page ? get_permalink($thank_you_page) : home_url('/book-a-tour/thank-you/');
-                        ?>
-                        <div class="book-tour-contact-form" data-success-redirect="<?php echo esc_url($thank_you_url); ?>">
+                        <div class="book-tour-contact-form" data-success-redirect="<?php echo esc_url(home_url('/book-a-tour/thank-you/')); ?>">
                             <?php
-                            $contact_form_page = get_page_by_path('contact-form') ?: get_page_by_path('contact-us') ?: get_page_by_path('contact');
+                            $contact_form_page = get_page_by_path('contact-form') ?: get_page_by_path('contact');
 
                             if ($contact_form_page) {
                                 echo apply_filters('the_content', $contact_form_page->post_content);

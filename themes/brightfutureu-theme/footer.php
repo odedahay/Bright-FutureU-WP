@@ -17,7 +17,7 @@
                   <a href="#blog">Blogs</a>
                   <a href="#tour">Book a Tour</a>
                   <a href="#tour">Virtual Tour</a>
-                  <a href="#contact">Contact Us</a>
+                  <a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact Us</a>
               </div>
               <div>
                   <h3>Programs</h3>

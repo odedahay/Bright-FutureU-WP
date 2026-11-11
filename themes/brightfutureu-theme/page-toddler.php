@@ -75,8 +75,8 @@ while (have_posts()) {
             <h3>Ready to Visit Bright Future U?</h3>
             <p>Visit our classrooms, meet our caring educators, and discover how our Toddler Program encourages curiosity, independence, communication, and confidence through play-based learning.</p>
             <div class="program-panel-actions">
-              <a class="button" href="index.html#tour">Book a Tour <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-              <a class="button button-outline" href="#contact">Contact Us <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="button" href="<?php echo esc_url(home_url('/book-a-tour/')); ?>">Book a Tour <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="button button-outline" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact Us <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
             </div>
           </aside>
         </div>

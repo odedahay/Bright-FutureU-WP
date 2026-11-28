@@ -1,7 +1,7 @@
 <?php get_header(); ?>
 
 <main>
-    <section class="hero home-hero" style="--hero-image: url('<?php echo esc_url(get_theme_file_uri('/assets/header.png')); ?>');">
+    <section class="hero home-hero" style="--hero-image: url('<?php echo esc_url(get_theme_file_uri('/assets/hero-classroom-Learning-Banner.jpg')); ?>');">
         <div class="hero-copy">
             <h1>Helping Little Minds <span>Grow With Confidence</span></h1>
             <p>Nurturing, play-based learning in a safe and caring environment for infants, toddlers, preschool and

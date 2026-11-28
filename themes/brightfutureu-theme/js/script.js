@@ -3,6 +3,35 @@ const navLinks = document.querySelector(".nav-links");
 const mainNav = document.querySelector(".main-nav");
 const mobileNavQuery = window.matchMedia("(max-width: 1100px)");
 
+const announcementTrigger = document.querySelector('.announcement-image[aria-controls="announcement-image-dialog"]');
+const announcementDialog = document.querySelector("#announcement-image-dialog");
+
+if (announcementTrigger && typeof announcementDialog?.showModal === "function") {
+  announcementTrigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    announcementDialog.showModal();
+    document.body.classList.add("announcement-dialog-open");
+  });
+
+  announcementDialog.querySelector(".announcement-dialog-close")?.addEventListener("click", () => {
+    announcementDialog.close();
+  });
+
+  announcementDialog.addEventListener("click", (event) => {
+    const bounds = announcementDialog.getBoundingClientRect();
+    if (event.target === announcementDialog &&
+        (event.clientX < bounds.left || event.clientX > bounds.right ||
+         event.clientY < bounds.top || event.clientY > bounds.bottom)) {
+      announcementDialog.close();
+    }
+  });
+
+  announcementDialog.addEventListener("close", () => {
+    document.body.classList.remove("announcement-dialog-open");
+    announcementTrigger.focus();
+  });
+}
+
 document.addEventListener("wpcf7mailsent", (event) => {
   const redirectUrl = event.target.closest("[data-success-redirect]")?.dataset.successRedirect;
   if (redirectUrl) {
